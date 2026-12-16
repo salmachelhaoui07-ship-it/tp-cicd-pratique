@@ -1,0 +1,37 @@
+name: Pipeline CI-CD
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    name: 1. Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Recuperer le code
+        uses: actions/checkout@v4
+      - name: Verification des fichiers
+        run: ls -la
+
+  test:
+    name: 2. Test automatique
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Recuperer le code
+        uses: actions/checkout@v4
+      - name: Verifier index.html et son contenu
+        run: |
+          test -f index.html
+          grep -q "<h1>" index.html
+          echo "Tests OK !"
+
+  deploy:
+    name: 3. Deploiement (CD)
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Simulation deploiement
+        run: echo "Deploiement reussi sur le serveur !"
